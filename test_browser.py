@@ -61,7 +61,7 @@ class BrowserTest(unittest.TestCase):
         expect(self.page.locator('#download')).to_be_enabled()
     def save(self,name):
         with self.page.expect_download() as d:self.page.locator('#download').click()
-        dest=self.files/name;d.value.save_as(dest);return dest.read_text()
+        dest=self.files/name;d.value.save_as(dest);return dest.read_text(encoding='utf-8')
     def test_zip_search_edit_branch_and_private_omission(self):
         self.opened('first.zip')
         expect(self.page.locator('#count')).to_have_text('2')
@@ -106,6 +106,29 @@ class BrowserTest(unittest.TestCase):
         with ZipFile(f,'w') as z:z.writestr('file.txt','hello')
         self.page.locator('#files').set_input_files(f)
         expect(self.page.locator('#notice')).to_contain_text('没有 conversations')
+
+    def test_undated_leaf_uses_latest_dated_ancestor_only_for_inference(self):
+        conv = chat(True)
+        mapping = conv['mapping']
+        mapping['oldleaf']['message']['create_time'] = 100
+        mapping['newleaf']['message']['create_time'] = 200
+        mapping['empty'] = node('empty', 'newleaf')
+        mapping['tail'] = node('tail', 'empty')
+        conv.pop('current_node')
+        path = self.files / 'undated-leaf.json'
+        path.write_text(json.dumps([conv]), encoding='utf-8')
+        self.opened(path.name)
+        expect(self.page.locator('#details')).to_contain_text('最近叶节点')
+        inferred = self.save('inferred.md')
+        self.assertIn('当前分支', inferred)
+        self.assertNotIn('此前分支', inferred)
+
+        conv['current_node'] = 'oldleaf'
+        path.write_text(json.dumps([conv]), encoding='utf-8')
+        self.page.locator('#files').set_input_files(path)
+        expect(self.page.locator('#messages')).to_contain_text('此前分支')
+        expect(self.page.locator('#details')).not_to_contain_text('最近叶节点')
+        self.assertNotIn('当前分支', self.save('explicit.md'))
     def test_demo_mobile_preview_clear_and_switch(self):
         self.page.set_viewport_size({'width':390,'height':844})
         self.page.locator('#demo').click()

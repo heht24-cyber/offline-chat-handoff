@@ -99,16 +99,39 @@ function contentOf(m) {
   const attachments=Array.from(files); if(media>attachments.length) attachments.push('未命名媒体 × '+(media-attachments.length));
   return {text:body.join('\n').trim(),attachments};
 }
+function inferLeaf(map) {
+  const children=new Map();
+  for(const [id,node] of map) {
+    if(!node || typeof node!=='object') continue;
+    const parent=node.parent??null;
+    if(!children.has(parent)) children.set(parent,[]);
+    children.get(parent).push(id);
+  }
+  // An export may end a branch with one or more undated structural nodes.
+  // Walk from the roots so shared prefixes are visited only once.
+  const pending=(children.get(null)||[]).map(id=>[id,0]);
+  let leaf=null, latest=0;
+  while(pending.length) {
+    const [id,parentTime]=pending.pop();
+    const time=asTime(map.get(id).message?.create_time)||parentTime;
+    const next=children.get(id);
+    if(next) {
+      for(const child of next) pending.push([child,time]);
+    } else if(leaf===null || time>latest || (time===latest && id.localeCompare(leaf)<0)) {
+      leaf=id;
+      latest=time;
+    }
+  }
+  if(leaf===null) throw new Error('对话分支断裂或循环。');
+  return leaf;
+}
 function normalize(c) {
   if(!c || !c.mapping || typeof c.mapping!=='object' || Array.isArray(c.mapping)) return null;
   const map=new Map(Object.entries(c.mapping)), title=String(c.title||'未命名对话');
   if(!map.size) return null;
   let leaf=c.current_node, inferred=false;
   if(!map.has(leaf)) {
-    const used=new Set(Array.from(map.values(),v=>v?.parent));
-    const leaves=Array.from(map.keys()).filter(id=>!used.has(id));
-    if(!leaves.length) throw new Error('对话分支存在循环。');
-    leaf=leaves.sort((a,b)=>asTime(map.get(b)?.message?.create_time)-asTime(map.get(a)?.message?.create_time)||a.localeCompare(b))[0]; inferred=true;
+    leaf=inferLeaf(map); inferred=true;
   }
   const seen=new Set(), list=[]; let node=leaf;
   while(node!=null) {

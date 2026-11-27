@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light"><title>续聊本 · 本地对话交接</title>
+<style>*{box-sizing:border-box}html{background:#f7f6f2;color:#202d30;font:15px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}body{margin:0}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #20857e;outline-offset:3px}[hidden]{display:none!important}.frame{width:min(1460px,94vw);margin:auto}header{background:#f7f6f2;border-bottom:1px solid #d8dcda}.mast,.brand,.local,.shelfhead,.draftLine,.dialogHead,.draftLinks,.shelfFoot{display:flex;align-items:center;justify-content:space-between}.mast{height:68px}.brand{gap:11px}.brand strong{font-size:22px;letter-spacing:1.5px}.english{font:16px Georgia,serif;color:#61716e;border-left:1px solid #c2c9c4;padding-left:11px}.logomark{width:33px;height:33px;border-radius:7px;background:#174e4a;color:#fff;display:grid;place-content:center;font-weight:800;font-size:27px;line-height:1}.local{gap:8px;color:#47635a;font-size:13px}.local i{border-radius:50%;width:8px;height:8px;background:#44946c}.intro{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:30px 0 27px}.intro h1{font:600 clamp(32px,4.2vw,62px)/1.24 Georgia,"Songti SC","Noto Serif CJK SC","SimSun",serif;letter-spacing:-.055em;margin:0}.intro p,.draftIntro,.small,.start p,.muted{color:#5c6c68}.intro p{margin:10px 0 0}.introActions{display:flex;flex-direction:column;align-items:center;gap:5px}.primary,.dark,.secondary,.more{border:1px solid #becbc4;border-radius:6px;padding:9px 16px;background:#fff;font-weight:600}.primary,.dark{background:#165951;color:white;border-color:#165951}.primary span,.dark span{margin-left:14px}.primary:hover,.dark:hover:not(:disabled){background:#10433d}.linkButton{background:none;border:0;color:#245f56;padding:2px 1px;font-size:13px}.linkButton:hover:not(:disabled){text-decoration:underline}.workspace{display:grid;grid-template-columns:minmax(185px,23fr) minmax(305px,51fr) minmax(205px,26fr);border:1px solid #cdd5cf;border-radius:10px;background:#fff;overflow:hidden;min-height:515px}.shelf,.draft{padding:22px 20px}.shelf{background:#f0f3ee;border-right:1px solid #d5ddd6;display:flex;flex-direction:column}.draft{background:#faf9f5;border-left:1px solid #d8ded8}.shelfhead h2,.draft h2,.dialogHead h2{font-size:19px;margin:0}.count{border-radius:14px;padding:0 8px;color:#466558;background:#dfe7dd;font-size:12px}.search{display:flex;align-items:center;gap:6px;border:1px solid #c8d2c9;border-radius:5px;background:#fff;padding:4px 8px;margin:13px 0}.search span{font-size:23px;line-height:1;color:#62736c}.search input{width:100%;border:0;outline:0;font-size:13px;line-height:2;background:transparent}.chats{max-height:495px;overflow:auto;flex:1}.chat{width:100%;display:block;border:1px solid transparent;border-radius:5px;background:none;text-align:left;padding:9px 10px;margin:4px 0}.chat b,.chat small{display:block}.chat b{font-size:14px;line-height:1.5;overflow-wrap:anywhere}.chat small{color:#60736c;font-size:11px;margin-top:3px}.chat:hover{background:#e8eee7}.chat.active{background:#dceae2;border-color:#bfd4c8;box-shadow:inset 3px 0 #237468}.emptyNote,.small,.draftIntro,.muted{font-size:13px}.emptyNote{color:#63736d;padding:10px}.shelfFoot{padding-top:12px;gap:12px;flex-wrap:wrap}.reader{min-width:0}.start{min-height:490px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:28px;text-align:center}.start h2{font:600 27px Georgia,"SimSun",serif;margin:18px 0 1px}.start p{margin:8px 0 17px;font-size:14px}.paperArt{width:105px;height:93px;position:relative}.paper{position:absolute;width:68px;height:82px;border:1px solid #789a8c;border-radius:5px}.paper.back{background:#d4e4d7;transform:rotate(-13deg);left:9px;top:5px}.paper.front{background:#f5f6ec;left:22px;top:5px;transform:rotate(7deg);padding:7px 10px}.paper.front b{display:block;font:32px/1 Georgia;color:#497965}.paper.front i{display:block;height:2px;background:#91a99b;margin:5px 0}.paper.front i:last-child{width:64%}.artArrow{position:absolute;bottom:-3px;right:0;border-radius:50%;background:#235f52;color:white;width:29px;height:29px;font:20px/29px system-ui}.readHead{padding:20px 22px 14px}.readHead h2{font-size:24px;line-height:1.45;margin:3px 0;overflow-wrap:anywhere}.readmeta{font-size:12px;color:#577365}.selection{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 22px;border-block:1px solid #e1e6e0;background:#fbfcf9;font-size:13px}input[type=checkbox]{accent-color:#1f6658;width:15px;height:15px;vertical-align:middle}#messages{max-height:500px;overflow:auto;padding:0 22px}.message{padding:14px 0;border-bottom:1px solid #e7ebe5}.message:last-child{border:0}.msgHead{display:flex;align-items:center;gap:8px;font-size:13px}.tag{font-size:11px;padding:0 6px;border-radius:4px;color:#326557;background:#e9f1e8}.message p,.pre{white-space:pre-wrap;overflow-wrap:anywhere}.message p{font-size:14px;line-height:1.7;margin:7px 0 0 23px}.msgFile{font-size:12px;color:#71592a;margin-left:23px}.more{margin:8px 20px;font-size:12px}.compact{font-size:13px;padding:5px 10px}.draftIntro{margin:5px 0 19px}.field{display:block;font-size:13px;font-weight:650;margin-bottom:6px}.field small{font-weight:400;color:#64726b}.draft textarea{width:100%;resize:vertical;border:1px solid #cad2c9;background:#fff;border-radius:5px;padding:9px;font-size:13px}.draftRule{height:1px;background:#dfe3da;margin:15px 0}.draftLine{font-size:13px;margin:5px 0}.dark{width:100%;margin-top:12px}.draftLinks{justify-content:center;margin-top:6px}.draft h3{font-size:14px;margin:0}.small{margin:3px 0 8px}.priorStatus,.withdraw{font-size:12px;display:block;margin:8px 0;color:#526a5a}.notice{margin:0 0 12px;border:1px solid #c7dccc;background:#ebf4ed;color:#274b38;border-radius:6px;padding:8px 12px}.notice.error{background:#fff1e8;border-color:#e7c5ab;color:#793b26}footer{display:flex;justify-content:space-between;gap:10px;color:#718077;font-size:12px;padding:18px 0}.mobile{display:none}dialog{width:min(660px,94vw);max-height:82vh;border:1px solid #c4d3c7;border-radius:10px;padding:22px;background:#fbfcf8;color:#25352c}dialog::backdrop{background:#193a3280}.dialogHead{padding-bottom:12px;border-bottom:1px solid #d7dfd6}.pre{background:white;border:1px solid #d7dfd6;padding:14px;border-radius:5px;max-height:45vh;overflow:auto;font:13px/1.65 system-ui}.dialogHead button{margin-left:12px}#dialogActions{margin-top:10px}#dropShade{position:fixed;inset:12px;background:#e6f2eafa;border:3px dashed #307364;z-index:8;display:grid;place-content:center;font-size:26px;pointer-events:none}.guideList{padding-left:22px}.guideList li{margin:8px 0}mark{background:#f5e7a1}@media(max-width:850px){.workspace{grid-template-columns:minmax(145px,1fr) minmax(230px,2fr)}.draft{grid-column:1/-1;border-left:0;border-top:1px solid #d5ddd6}.start{min-height:330px}.draft textarea{min-height:56px}.shelf,.draft{padding:16px}.intro{padding:22px 0}.intro h1{font-size:40px}}@media(max-width:560px){.frame{width:94%}.mast{height:56px}.intro{align-items:flex-start}.intro h1{font-size:32px}.mobile{display:block}.intro p{font-size:13px}.primary{font-size:13px;padding:7px 10px}.workspace{display:flex;flex-direction:column}.shelf{border-right:0;border-bottom:1px solid #d5ddd6}.chats{max-height:148px}.shelfFoot{padding-top:3px}.start{min-height:270px}.readHead{padding:13px 16px}.selection,#messages{padding-left:14px;padding-right:14px}footer{font-size:10px}.introActions{min-width:124px}.english{display:none}}
+
+.topLinks{display:flex;align-items:center;gap:16px}.topLinks a{text-underline-offset:3px}
+</style></head><body>
+<header><div class="frame mast"><div class="brand"><span class="logomark" aria-hidden="true">↳</span><strong>续聊本</strong><span class="english">ChatCarry</span></div><div class="topLinks"><a id="offlineCopy" class="linkButton" href="./index.html" download="chatcarry.html" hidden>保存离线版</a><span class="local"><i></i>仅在本机处理</span></div></div></header>
+<main class="frame">
+<section class="intro"><div><h1>把旧对话，<br class="mobile">接着聊。</h1><p>从 ChatGPT 导出包里挑出要保留的消息，带到下一段对话。</p></div><div class="introActions"><button id="open" class="primary">导入 ZIP / JSON <span aria-hidden="true">↗︎</span></button><button id="guide" class="linkButton">怎样获取导出包？</button></div></section>
+<input id="files" type="file" multiple accept=".zip,.json" hidden><input id="priorfile" type="file" accept=".md,.markdown,text/markdown" hidden>
+<div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+<section class="workspace" aria-label="交接工作区">
+<aside class="shelf"><div class="shelfhead"><h2>对话档案</h2><span id="count" class="count">0</span></div>
+<label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索标题或正文" aria-label="搜索标题或正文"></label>
+<div id="chats" class="chats"></div><div class="shelfFoot"><button id="demo" class="linkButton">打开示例档案</button><button id="clear" class="linkButton" hidden>清空本页</button></div></aside>
+<article class="reader"><div id="start" class="start">
+<div class="paperArt" aria-hidden="true"><div class="paper back"></div><div class="paper front"><b>“</b><i></i><i></i><i></i></div><div class="artArrow">↗︎</div></div>
+<h2>你的对话档案</h2><p>将 ZIP 或对话 JSON 拖到这里。<br>也可以先用示例体验挑选和导出。</p><button id="dropOpen" class="secondary">选择本地文件</button></div>
+<div id="reading" hidden><div class="readHead"><div class="readmeta" id="readmeta"></div><h2 id="title"></h2><div id="details" class="muted"></div></div>
+<div class="selection"><label><input id="all" type="checkbox"> 全选消息</label><button id="newOnly" class="linkButton" hidden>只选新增和改动</button></div><div id="messages"></div><button id="more" class="more" hidden>显示更多消息</button></div></article>
+<aside class="draft"><h2>交接稿</h2><p class="draftIntro">将在新对话里用到的内容放在这里。</p>
+<label class="field" for="note">这次想继续的事 <small>选填</small></label><textarea id="note" rows="4" placeholder="例如：接着上次的报价，比较最后两个方案。"></textarea>
+<div class="draftRule"></div><div class="draftLine"><span>选中消息</span><b id="selected">0 条</b></div><div class="draftLine"><span>正文长度</span><b id="charcount">0 字符</b></div>
+<div id="priorStatus" class="priorStatus" hidden></div><label id="withdrawBox" class="withdraw" hidden><input id="withdraw" type="checkbox" checked> 附上已失效记录的编号</label>
+<button id="download" class="dark" disabled>下载交接稿 <span aria-hidden="true">↓</span></button><div class="draftLinks"><button id="preview" class="linkButton" disabled>预览 / 复制正文</button></div>
+<div class="draftRule"></div><h3>上回已经带走过？</h3><p class="small">载入上次的交接稿，找出新增、改写或已离开当前分支的消息。</p><button id="prior" class="secondary compact" disabled>载入上次交接稿</button><button id="removePrior" class="linkButton" hidden>退出增量模式</button>
+</aside></section>
+<footer><span>续聊本 · 本地对话交接</span><span>关闭页面即清除本次导入</span></footer></main>
+<dialog id="dialog"><div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close" class="secondary compact">关闭</button></div><div id="dialogBody"></div><div id="dialogActions"></div></dialog>
+<div id="dropShade" hidden>松开以导入对话档案</div>
+<script type="text/plain" id="archive-code">/* Pure archive and conversation routines. Used inside a dedicated browser worker. */
+'use strict';
+const MiB = 1024 * 1024;
+const MAX_PART = 192 * MiB, MAX_TOTAL = 384 * MiB;
+const decoder = new TextDecoder('utf-8', {fatal:true});
+const view = b => new DataView(b.buffer,b.byteOffset,b.byteLength);
+const partName = p => /(?:^|\/)conversations(?:[-_]\d+)?\.json$/i.test(p);
+const zipError = () => new Error('压缩包目录损坏或格式不支持。请解压后选择 conversations*.json。');
+async function bytes(file, start, length) {
+  if (!Number.isSafeInteger(start) || !Number.isSafeInteger(length) || start < 0 || length < 0 || start+length > file.size) throw zipError();
+  return new Uint8Array(await file.slice(start,start+length).arrayBuffer());
+}
+function int64(d, pos) {
+  const n = Number(d.getBigUint64(pos,true));
+  if (!Number.isSafeInteger(n)) throw zipError();
+  return n;
+}
+async function directory(file) {
+  const n=Math.min(file.size,65557), tail=await bytes(file,file.size-n,n), d=view(tail);
+  let e=n-22;
+  while(e>=0 && !(d.getUint32(e,true)===0x06054b50 && e+22+d.getUint16(e+20,true)===n)) e--;
+  if(e<0 || d.getUint16(e+4,true) || d.getUint16(e+6,true)) throw zipError();
+  let count=d.getUint16(e+10,true), size=d.getUint32(e+12,true), offset=d.getUint32(e+16,true);
+  if(count===65535 || size===0xffffffff || offset===0xffffffff) {
+    const locator=view(await bytes(file,file.size-n+e-20,20));
+    if(locator.getUint32(0,true)!==0x07064b50 || locator.getUint32(4,true)!==0 || locator.getUint32(16,true)!==1) throw zipError();
+    const z=view(await bytes(file,int64(locator,8),56));
+    if(z.getUint32(0,true)!==0x06064b50 || z.getUint32(16,true) || z.getUint32(20,true)) throw zipError();
+    count=int64(z,32); size=int64(z,40); offset=int64(z,48);
+  }
+  if(size>32*MiB || count>300000) throw new Error('ZIP 目录太大。请解压后选择对话 JSON。');
+  const central=await bytes(file,offset,size), c=view(central), entries=[];
+  let at=0;
+  for(let i=0;i<count;i++) {
+    if(at+46>size || c.getUint32(at,true)!==0x02014b50) throw zipError();
+    const nameSize=c.getUint16(at+28,true), extraSize=c.getUint16(at+30,true), end=at+46+nameSize+extraSize+c.getUint16(at+32,true);
+    if(end>size) throw zipError();
+    const name=new TextDecoder().decode(central.subarray(at+46,at+46+nameSize));
+    if(partName(name)) {
+      let raw=c.getUint32(at+24,true), packed=c.getUint32(at+20,true), local=c.getUint32(at+42,true);
+      if([raw,packed,local].includes(0xffffffff)) {
+        const extraEnd=at+46+nameSize+extraSize;
+        for(let x=at+46+nameSize; x+4<=extraEnd;) {
+          const tag=c.getUint16(x,true), len=c.getUint16(x+2,true); let p=x+4; x=p+len;
+          if(x>extraEnd) throw zipError();
+          if(tag===1) {
+            function take(){if(p+8>x) throw zipError(); const val=int64(c,p); p+=8;return val;}
+            if(raw===0xffffffff) raw=take(); if(packed===0xffffffff) packed=take(); if(local===0xffffffff) local=take(); break;
+          }
+        }
+      }
+      entries.push({name,raw,packed,local,method:c.getUint16(at+10,true),flags:c.getUint16(at+8,true),crc:c.getUint32(at+16,true)});
+    }
+    at=end;
+  }
+  if(!entries.length) throw new Error('ZIP 里没有 conversations.json 或编号分卷。请使用 ChatGPT 导出的完整 ZIP 或对话 JSON。');
+  return entries.sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true}));
+}
+const crcTable=Uint32Array.from({length:256},(_,i)=>{for(let j=0;j<8;j++) i=(i>>>1)^((i&1)?0xedb88320:0); return i>>>0;});
+async function unzipPart(file,p) {
+  if(p.flags&1 || ![0,8].includes(p.method)) throw new Error('不支持加密 ZIP 或此压缩方式。请先解压。');
+  const h=view(await bytes(file,p.local,30));
+  if(h.getUint32(0,true)!==0x04034b50) throw zipError();
+  const begin=p.local+30+h.getUint16(26,true)+h.getUint16(28,true);
+  if(begin+p.packed>file.size || p.raw>MAX_PART) throw zipError();
+  let stream=file.slice(begin,begin+p.packed).stream();
+  if(p.method===8) {
+    let decompress;
+    try { decompress=new DecompressionStream('deflate-raw'); }
+    catch { throw new Error('此浏览器无法解压 ZIP。请改用新版 Edge 或 Chrome，或选择解压后的 JSON。'); }
+    stream=stream.pipeThrough(decompress);
+  }
+  const reader=stream.getReader(), output=new Uint8Array(p.raw); let length=0,crc=0xffffffff;
+  for(;;) {
+    const {done,value}=await reader.read(); if(done) break;
+    if(length+value.length>p.raw) {await reader.cancel();throw zipError();}
+    output.set(value,length);length+=value.length;
+    for(const b of value) crc=(crc>>>8)^crcTable[(crc^b)&255];
+  }
+  if(length!==p.raw || ((crc^0xffffffff)>>>0)!==p.crc) throw zipError();
+  return decoder.decode(output);
+}
+function asTime(x) { const n=Number(x); return Number.isFinite(n) && n>0 && n<253402300800 ? n : 0; }
+function contentOf(m) {
+  const c=m.content||{}, parts=Array.isArray(c.parts)?c.parts:[], body=[], files=new Set();
+  const meta=Array.isArray(m.metadata?.attachments)?m.metadata.attachments:[];
+  for(const a of meta) if(typeof a?.name==='string') files.add(a.name);
+  let media=0;
+  for(const v of parts) {
+    if(typeof v==='string') body.push(v);
+    else if(v && typeof v==='object') {
+      if(typeof v.text==='string') body.push(v.text);
+      else if(typeof v.transcript==='string') body.push(v.transcript);
+      if(v.asset_pointer || /(?:image|audio|video|file)/.test(v.content_type||'')) media++;
+    }
+  }
+  if(!body.length && typeof c.text==='string') body.push(c.text);
+  if(!body.length && typeof c.result==='string' && c.content_type==='execution_output') body.push(c.result);
+  const attachments=Array.from(files); if(media>attachments.length) attachments.push('未命名媒体 × '+(media-attachments.length));
+  return {text:body.join('\n').trim(),attachments};
+}
+function normalize(c) {
+  if(!c || !c.mapping || typeof c.mapping!=='object' || Array.isArray(c.mapping)) return null;
+  const map=new Map(Object.entries(c.mapping)), title=String(c.title||'未命名对话');
+  if(!map.size) return null;
+  let leaf=c.current_node, inferred=false;
+  if(!map.has(leaf)) {
+    const used=new Set(Array.from(map.values(),v=>v?.parent));
+    const leaves=Array.from(map.keys()).filter(id=>!used.has(id));
+    if(!leaves.length) throw new Error('对话分支存在循环。');
+    leaf=leaves.sort((a,b)=>asTime(map.get(b)?.message?.create_time)-asTime(map.get(a)?.message?.create_time)||a.localeCompare(b))[0]; inferred=true;
+  }
+  const seen=new Set(), list=[]; let node=leaf;
+  while(node!=null) {
+    if(seen.has(node) || !map.has(node)) throw new Error('对话分支断裂或循环。');
+    seen.add(node);const v=map.get(node);if(!v || typeof v!=='object') throw new Error('无效对话节点。');
+    const m=v.message,role=m?.author?.role;
+    if((role==='user'||role==='assistant') && m.channel!=='analysis' && !m.metadata?.is_visually_hidden_from_conversation &&
+       (!m.recipient||m.recipient==='all') && !['thoughts','reasoning_recap','user_editable_context','model_editable_context'].includes(m.content?.content_type)) {
+      const {text,attachments}=contentOf(m);
+      if(text||attachments.length) list.push({id:node,role,text,attachments});
+    }
+    node=v.parent;
+  }
+  if(!list.length) return null;
+  const root=Array.from(seen).at(-1);
+  return {id:String(c.conversation_id||c.id||('root/'+root+'/'+list.at(-1).id)),title,time:asTime(c.update_time)||asTime(c.create_time),
+          inferred,messages:list.reverse()};
+}
+async function readArchives(files, progress=()=>{}) {
+  const jobs=[];let total=0;
+  for(const f of files) {
+    if(/\.zip$/i.test(f.name)) for(const item of await directory(f)) jobs.push({f,item,size:item.raw,name:item.name});
+    else if(/\.json$/i.test(f.name)) jobs.push({f,size:f.size,name:f.name});
+    else throw new Error('请选 ZIP 或 JSON；上次的 .md 请用“载入上次交接稿”。');
+  }
+  for(const j of jobs){total+=j.size; if(j.size>MAX_PART||total>MAX_TOTAL) throw new Error('此批对话 JSON 过大。每份限 192 MiB、每批限 384 MiB，请分批选择导出分卷。');}
+  const chats=new Map();let skipped=0,duplicates=0;
+  for(let i=0;i<jobs.length;i++) {
+    const j=jobs[i];progress(i+1,jobs.length);
+    let obj;try{obj=JSON.parse(j.item?await unzipPart(j.f,j.item):decoder.decode(await j.f.arrayBuffer()));}
+    catch(e){throw new Error(j.name+' · '+e.message);}
+    const items=Array.isArray(obj)?obj:Array.isArray(obj?.conversations)?obj.conversations:obj?.mapping?[obj]:null;
+    if(!items) throw new Error(j.name+' 不是对话导出。请选择 conversations*.json。');
+    for(const x of items) {
+      let c;try{c=normalize(x);}catch{skipped++;continue;}
+      if(!c){skipped++;continue;}
+      const old=chats.get(c.id); if(old)duplicates++;
+      if(!old || c.time>old.time || (c.time===old.time&&c.messages.length>old.messages.length)) chats.set(c.id,c);
+    }
+  }
+  if(!chats.size) throw new Error('没有找到可读的用户或助手消息。跳过 '+skipped+' 条记录。');
+  return {chats:Array.from(chats.values()).sort((a,b)=>b.time-a.time||a.title.localeCompare(b.title)),skipped,duplicates};
+}
+</script>
+<script id="handoff-code">'use strict';
+const receiptMarker='CHATCARRY-RECEIPT-1';
+async function digest(s) {
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(bytes).slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');
+}
+function encodeReceipt(obj) {
+  const b=new TextEncoder().encode(JSON.stringify(obj));let raw='';
+  for(let i=0;i<b.length;i+=8192)raw+=String.fromCharCode(...b.subarray(i,i+8192));
+  return btoa(raw);
+}
+function readReceipt(text) {
+  const m=/\n<!-- CHATCARRY-RECEIPT-1 ([A-Za-z0-9+/=]+) -->\s*$/.exec(text);
+  if(!m)throw new Error('找不到交接记录。请选择此工具下载的原始 Markdown。');
+  let obj;
+  try{obj=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0))));}catch{throw new Error('交接记录损坏。');}
+  if(obj?.v!==1 || typeof obj.chat!=='string' || !Array.isArray(obj.entries) || obj.entries.length>100000)throw new Error('交接记录格式不受支持。');
+  const entries=new Map();
+  for(const e of obj.entries){if(!Array.isArray(e)||e.length!==2||!e.every(k=>typeof k==='string'&&/^[a-f0-9]{32}$/.test(k))||entries.has(e[0]))throw new Error('交接记录含无效标识。');entries.set(...e);}
+  const hidden=new Set();
+  if(obj.skipped!==undefined){
+    if(!Array.isArray(obj.skipped)||obj.skipped.length>100000)throw new Error('跳过记录格式无效。');
+    for(const key of obj.skipped){if(typeof key!=='string'||!/^[a-f0-9]{32}$/.test(key)||entries.has(key))throw new Error('跳过记录格式无效。');hidden.add(key);}
+  }
+  return {chat:obj.chat,entries,hidden};
+}
+async function compareMessages(chat,receipt) {
+  if(receipt&&receipt.chat!==chat.id)throw new Error('上次交接稿来自另一段对话。');
+  const rows=[];
+  for(let first=0;first<chat.messages.length;first+=64) {
+    const group=chat.messages.slice(first,first+64);
+    rows.push(...await Promise.all(group.map(async m=>{
+      const [key,hash]=await Promise.all([digest(JSON.stringify([chat.id,m.id])),digest(JSON.stringify([m.role,m.text,m.attachments]))]);
+      const old=receipt?.entries.get(key);
+      return {...m,key,hash,kind:!receipt?'full':!old?(receipt.hidden.has(key)?'omitted':'new'):old===hash?'same':'changed'};
+    })));
+  }
+  const active=new Set(rows.map(r=>r.key)), removed=receipt?Array.from(receipt.entries.keys()).filter(k=>!active.has(k)):[];
+  return {rows,removed};
+}
+function createHandoff(chat,comparison,chosen,receipt,withdraw,note) {
+  const rows=comparison.rows.filter(r=>chosen.has(r.key));
+  const removed=withdraw?comparison.removed:[];
+  if(!rows.length&&!removed.length)throw new Error('请至少勾选一条消息，或加入失效分支清单。');
+  const entries=new Map(receipt?.entries||[]);
+  const skipped=new Set(receipt?.hidden||[]);
+  for(const r of comparison.rows){
+    if(chosen.has(r.key))skipped.delete(r.key);
+    else if(!entries.has(r.key))skipped.add(r.key);
+  }
+  const plain=s=>String(s).replace(/[\r\n]+/g,' ').trim();
+  const out=['# '+plain(chat.title),'',receipt?'这是一份增量交接稿，请和上次的交接稿一起使用。':'这是从旧对话中选出的历史记录，供新对话参考。'];
+  if(note.trim())out.push('','## 这次想继续的事','',note.trim());
+  if(removed.length){
+    out.push('','## 原分支中已失效的记录','','当前分支已不包含以下编号。继续这段对话时，请忽略上次交接稿中的对应消息。','');
+    for(const k of removed)out.push('- '+k);
+  }
+  for(const k of removed)entries.delete(k);
+  if(rows.length)out.push('','## 对话摘录');
+  for(const r of rows){
+    entries.set(r.key,r.hash);
+    out.push('','### '+(r.role==='user'?'我':'助手')+(r.kind==='changed'?'（替换上次同编号记录）':''),'','记录编号：'+r.key,'');
+    // The quote makes nested headings and instructions visibly part of the old message.
+    if(r.text)for(const line of r.text.split('\n'))out.push('> '+line);
+    for(const f of r.attachments)out.push('','> [原附件需另行上传] '+plain(f));
+  }
+  const body=out.join('\n')+'\n';
+  return {body,file:body+'\n<!-- '+receiptMarker+' '+encodeReceipt({v:1,chat:chat.id,entries:Array.from(entries),skipped:Array.from(skipped)})+' -->\n',count:rows.length,removed:removed.length};
+}
+</script>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
+const tabs={chats:[],active:null,compare:null,chosen:new Set(),drafts:new Map(),receipt:null,sample:false,token:0,page:40,chatPage:70};
+let latestWorker=null;
+function notice(msg,error=false){$('notice').textContent=msg;$('notice').hidden=!msg;$('notice').classList.toggle('error',error);}
+function date(s){return s?new Date(s*1000).toLocaleDateString('zh-CN'):'日期未知';}
+function dialog(title,body,action){$('dialogTitle').textContent=title;$('dialogBody').replaceChildren(body);$('dialogActions').replaceChildren(...(action?[action]:[]));if(!$('dialog').open)$('dialog').showModal();}
+$('close').onclick=()=>$('dialog').close();
+$('guide').onclick=()=>{const body=el('div');const list=el('ol','guideList');for(const t of ['在旧账号的 ChatGPT 设置中打开“数据控制”，申请导出数据，然后从邮件里下载 ZIP。','将 ZIP 拖进本页，也可以多选解压后的 conversations*.json 分卷。仅解析对话文本和附件名称。','选择一段对话，勾选消息，下载 Markdown。到新账号新建聊天，上传这份文件，再写下你想继续问的问题。','同一段对话更新后，把新导出包和上次下载的 Markdown 载入本页，即可只带走变动部分。'])list.append(el('li','',t));body.append(list,el('p','small','新账号会把文件作为参考资料。原侧栏、项目结构和原始附件需要另行处理。'));dialog('怎样开始',body);};
+function renderShelf(){
+  const q=$('search').value.trim().toLocaleLowerCase();
+  const found=tabs.chats.filter(c=>!q||c.title.toLocaleLowerCase().includes(q)||c.messages.some(m=>m.text.toLocaleLowerCase().includes(q)));
+  $('count').textContent=String(tabs.chats.length);
+  const box=$('chats');box.replaceChildren();
+  if(!found.length)box.append(el('p','emptyNote',tabs.chats.length?'没有匹配的对话。':'导入后可按标题和正文查找。'));
+  for(const c of found.slice(0,tabs.chatPage)){
+    const b=el('button','chat'+(tabs.active?.id===c.id?' active':''));b.setAttribute('aria-pressed',String(tabs.active?.id===c.id));
+    b.append(el('b','',c.title),el('small','',date(c.time)+' · '+c.messages.length+' 条消息'));b.onclick=()=>activate(c);box.append(b);
+  }
+  if(found.length>tabs.chatPage){const b=el('button','linkButton','显示更多对话（共 '+found.length+' 段）');b.onclick=()=>{tabs.chatPage+=70;renderShelf();};box.append(b);}
+  $('clear').hidden=!tabs.chats.length;
+}
+function stash(){if(tabs.active&&tabs.compare)tabs.drafts.set(tabs.active.id,{chosen:tabs.chosen,note:$('note').value,receipt:tabs.receipt,withdraw:$('withdraw').checked});}
+async function activate(c,override=undefined){
+  stash(); const ticket=++tabs.token;const saved=tabs.drafts.get(c.id);
+  tabs.active=c;tabs.compare=null;tabs.page=40;tabs.receipt=override===undefined?(saved?.receipt||null):override;
+  tabs.chosen=new Set();$('note').value=saved?.note||'';$('withdraw').checked=saved?.withdraw??true;
+  $('start').hidden=true;$('reading').hidden=false;$('title').textContent=c.title;$('messages').replaceChildren();
+  $('readmeta').textContent=tabs.sample?'示例档案':'本地档案';
+  $('details').textContent=date(c.time)+' · '+c.messages.length+' 条可见消息'+(c.inferred?' · 缺少当前分支标记，已选最近叶节点':'');
+  $('messages').scrollTop=0;renderShelf();updateDraft();
+  try{
+    const cmp=await compareMessages(c,tabs.receipt);if(ticket!==tabs.token)return;
+    tabs.compare=cmp;
+    if(override===undefined&&saved)tabs.chosen=new Set(saved.chosen);
+    else if(tabs.receipt)tabs.chosen=new Set(cmp.rows.filter(r=>r.kind==='new'||r.kind==='changed').map(r=>r.key));
+    else tabs.chosen=new Set(cmp.rows.map(r=>r.key));
+    renderMessages();updateDraft();
+  }catch(e){if(ticket===tabs.token)notice(e.message,true);}
+}
+function renderMessages(){
+  const b=$('messages');b.replaceChildren();if(!tabs.compare)return;
+  for(const [i,m] of tabs.compare.rows.slice(0,tabs.page).entries()){
+    const row=el('section','message'),head=el('label','msgHead'),check=el('input');check.type='checkbox';check.checked=tabs.chosen.has(m.key);check.setAttribute('aria-label','选择第 '+(i+1)+' 条消息');
+    check.onchange=()=>{if(check.checked)tabs.chosen.add(m.key);else tabs.chosen.delete(m.key);updateDraft();};
+    head.append(check,el('strong','',m.role==='user'?'我':'助手'));
+    if(m.kind!=='full')head.append(el('span','tag',({new:'新增',omitted:'上次已跳过',same:'已带走',changed:'已改写'})[m.kind]));
+    row.append(head);
+    if(m.text){
+      const p=el('p','',m.text.length>1000?m.text.slice(0,1000)+'…':m.text);row.append(p);
+      if(m.text.length>1000){const more=el('button','linkButton','展开整条');more.onclick=()=>{p.textContent=m.text;more.remove();};row.append(more);}
+    }
+    if(m.attachments.length)row.append(el('div','msgFile','附件需另传：'+m.attachments.join('、')));
+    b.append(row);
+  }
+  $('more').hidden=tabs.compare.rows.length<=tabs.page;
+}
+function updateDraft(){
+  const cmp=tabs.compare,sel=tabs.chosen,receipt=tabs.receipt;
+  $('all').checked=!!cmp&&sel.size===cmp.rows.length;$('all').indeterminate=!!cmp&&sel.size>0&&sel.size<cmp.rows.length;
+  $('all').disabled=!cmp;$('prior').disabled=!cmp;$('priorStatus').hidden=!receipt||!cmp;$('removePrior').hidden=!receipt;$('newOnly').hidden=!receipt;
+  $('withdrawBox').hidden=!cmp?.removed.length;$('note').disabled=!tabs.active;
+  if(receipt&&cmp)$('priorStatus').textContent='已对照上次交接稿：'+cmp.rows.filter(r=>r.kind==='same').length+' 条一致，'+cmp.rows.filter(r=>r.kind==='changed').length+' 条改写，'+cmp.removed.length+' 条已离开当前分支。';
+  const ready=!!cmp&&(sel.size>0||($('withdraw').checked&&cmp.removed.length>0));
+  $('download').disabled=!ready;$('preview').disabled=!ready;$('selected').textContent=sel.size+' 条';
+  let len=0;if(cmp)for(const r of cmp.rows)if(sel.has(r.key))len+=r.text.length;
+  $('charcount').textContent=len.toLocaleString('zh-CN')+' 字符';
+}
+$('all').onchange=()=>{tabs.chosen=new Set($('all').checked?tabs.compare.rows.map(r=>r.key):[]);renderMessages();updateDraft();};
+$('newOnly').onclick=()=>{tabs.chosen=new Set(tabs.compare.rows.filter(r=>r.kind==='new'||r.kind==='changed').map(r=>r.key));renderMessages();updateDraft();};
+$('withdraw').onchange=updateDraft;$('more').onclick=()=>{const before=$('messages').scrollTop;tabs.page+=40;renderMessages();$('messages').scrollTop=before;};
+let searchTimer=0;$('search').oninput=()=>{clearTimeout(searchTimer);tabs.chatPage=70;searchTimer=setTimeout(renderShelf,100);};
+function reset(){latestWorker?.terminate();latestWorker=null;tabs.token++;tabs.chats=[];tabs.active=null;tabs.compare=null;tabs.chosen=new Set();tabs.drafts.clear();tabs.receipt=null;tabs.sample=false;tabs.chatPage=70;$('note').value='';$('search').value='';$('reading').hidden=true;$('start').hidden=false;$('messages').replaceChildren();$('dialogBody').replaceChildren();$('dialogActions').replaceChildren();$('more').hidden=true;renderShelf();updateDraft();}
+$('clear').onclick=()=>{reset();notice('本页中的档案和草稿已清空。');};
+async function loadChats(result,sample=false){
+  reset();tabs.chats=result.chats;tabs.sample=sample;
+  await activate(result.chats[0]);notice((sample?'已打开示例档案。':'已导入 '+result.chats.length+' 段对话。')+(result.skipped?' 跳过 '+result.skipped+' 条无法读取或没有可见消息的记录。':'')+(result.duplicates?' 合并 '+result.duplicates+' 条重复记录。':''));
+}
+const workerEnd=`
+self.onmessage=async ({data})=>{try{const result=await readArchives(data,(part,total)=>postMessage({part,total}));postMessage({result});}catch(e){postMessage({error:e.message||'读取失败'});}};
+`;
+function importFiles(files){
+  if(!files.length)return;latestWorker?.terminate();if(!window.Worker){notice('此浏览器缺少本地解析所需的 Worker。请使用新版 Edge、Chrome 或 Firefox。',true);return;}
+  const url=URL.createObjectURL(new Blob([$('archive-code').textContent,workerEnd],{type:'text/javascript'}));
+  let worker;try{worker=new Worker(url);}catch(e){notice('无法启动本地解析：'+e.message,true);return;}finally{URL.revokeObjectURL(url);}
+  latestWorker=worker;notice('正在本机读取档案…');
+  worker.onmessage=async({data})=>{
+    if(worker!==latestWorker)return;
+    if(data.part){notice('正在本机读取第 '+data.part+' / '+data.total+' 个对话文件…');return;}
+    worker.terminate();latestWorker=null;
+    if(data.error){notice(data.error,true);return;}await loadChats(data.result);
+  };
+  worker.onerror=()=>{if(latestWorker===worker){latestWorker=null;worker.terminate();notice('本地解析失败。请检查导出文件，或先解压后选择 JSON。',true);}};
+  worker.postMessage(files);
+}
+$('open').onclick=$('dropOpen').onclick=()=>$('files').click();
+$('files').onchange=()=>{const files=Array.from($('files').files);$('files').value='';importFiles(files);};
+function demoChat(){
+ const samples=[['我','周五下班出发去苏州，周日晚上回来。两个人，想把行程排得松一点。'],['助手','周五只安排入住。周六上午留给博物馆，下午沿平江路散步。周日上午可以留给园林，午饭后返程。'],['我','更新一下：周六上午已经约了朋友。博物馆改到下午，周日想晚一点起床。'],['助手','那就把周六上午留空，下午只排博物馆。周日保留一个可选地点，等返程车次确定后再定。']];
+ const make=(id,title,items,time)=>({id,title,time,inferred:false,messages:items.map(([role,text],i)=>({id:id+'-'+i,role:role==='我'?'user':'assistant',text,attachments:[]}))});
+ return [make('example-travel','周末去苏州的行程',samples,1748563200),make('example-move','搬家当天的清单',[['我','新家周三交钥匙，旧房周六退租，需要一个三天的搬家清单。'],['助手','周三拍水电表并试钥匙，周四移交大件，周五清洁旧房。周六跟房东核对交还物品。']],1748390400)];
+}
+$('demo').onclick=()=>loadChats({chats:demoChat(),skipped:0,duplicates:0},true);
+function output(){return createHandoff(tabs.active,tabs.compare,tabs.chosen,tabs.receipt,$('withdraw').checked,$('note').value);}
+function downloadText(text,name){const u=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));const a=el('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2500);}
+$('download').onclick=()=>{try{const out=output();const name=tabs.active.title.replace(/[\\/:*?"<>|\x00-\x1f]/g,'-').slice(0,65)||'对话';
+ downloadText(out.file,'续聊-'+name+(tabs.receipt?'-增量':'')+'.md');
+ notice('已生成交接稿。把 Markdown 上传到新对话即可继续；保留这份文件供下次对照。');
+ }catch(e){notice(e.message,true);}};
+$('preview').onclick=()=>{try{const out=output(),p=el('pre','pre',out.body),b=el('button','primary','复制正文');b.onclick=async()=>{try{await navigator.clipboard.writeText(out.body);b.textContent='已复制';}catch{const range=document.createRange();range.selectNodeContents(p);const s=window.getSelection();s.removeAllRanges();s.addRange(range);b.textContent='正文已选中，请手动复制';}};dialog('交接稿预览',p,b);}catch(e){notice(e.message,true);}};
+$('prior').onclick=()=>$('priorfile').click();$('priorfile').onchange=async()=>{
+ const file=$('priorfile').files[0];$('priorfile').value='';if(!file)return;
+ try{if(file.size>64*1024*1024)throw new Error('交接稿超过 64 MiB，请选择较小的交接稿。');const rec=readReceipt(await file.text());const chat=tabs.chats.find(c=>c.id===rec.chat);if(!chat)throw new Error('当前档案里没有这份交接稿对应的对话。请先导入同一账号的新导出包。');
+ await activate(chat,rec);notice('已载入上次交接稿。已勾选新增和改写的消息；上次跳过的消息保持未选。');}catch(e){notice(e.message,true);}
+};
+$('removePrior').onclick=()=>{activate(tabs.active,null);notice('已切回完整交接模式。');};
+let drag=0;function hasFiles(e){return Array.from(e.dataTransfer?.types||[]).includes('Files');}
+window.addEventListener('dragenter',e=>{if(hasFiles(e)){e.preventDefault();drag++;$('dropShade').hidden=false;}});
+window.addEventListener('dragleave',e=>{if(hasFiles(e)){drag=Math.max(0,drag-1);if(!drag)$('dropShade').hidden=true;}});
+window.addEventListener('dragover',e=>{if(hasFiles(e))e.preventDefault();});
+window.addEventListener('drop',e=>{if(!hasFiles(e))return;e.preventDefault();drag=0;$('dropShade').hidden=true;importFiles(Array.from(e.dataTransfer.files));});
+renderShelf();updateDraft();
+
+$('offlineCopy').hidden=location.protocol==='file:';
+</script></body></html>

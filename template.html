@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light"><title>续聊本 · 本地对话交接</title>
+<style>/*{{STYLE}}*/</style></head><body>
+<header><div class="frame mast"><div class="brand"><span class="logomark" aria-hidden="true">↳</span><strong>续聊本</strong><span class="english">ChatCarry</span></div><div class="topLinks"><a id="offlineCopy" class="linkButton" href="./index.html" download="chatcarry.html" hidden>保存离线版</a><span class="local"><i></i>仅在本机处理</span></div></div></header>
+<main class="frame">
+<section class="intro"><div><h1>把旧对话，<br class="mobile">接着聊。</h1><p>从 ChatGPT 导出包里挑出要保留的消息，带到下一段对话。</p></div><div class="introActions"><button id="open" class="primary">导入 ZIP / JSON <span aria-hidden="true">↗︎</span></button><button id="guide" class="linkButton">怎样获取导出包？</button></div></section>
+<input id="files" type="file" multiple accept=".zip,.json" hidden><input id="priorfile" type="file" accept=".md,.markdown,text/markdown" hidden>
+<div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+<section class="workspace" aria-label="交接工作区">
+<aside class="shelf"><div class="shelfhead"><h2>对话档案</h2><span id="count" class="count">0</span></div>
+<label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索标题或正文" aria-label="搜索标题或正文"></label>
+<div id="chats" class="chats"></div><div class="shelfFoot"><button id="demo" class="linkButton">打开示例档案</button><button id="clear" class="linkButton" hidden>清空本页</button></div></aside>
+<article class="reader"><div id="start" class="start">
+<div class="paperArt" aria-hidden="true"><div class="paper back"></div><div class="paper front"><b>“</b><i></i><i></i><i></i></div><div class="artArrow">↗︎</div></div>
+<h2>你的对话档案</h2><p>将 ZIP 或对话 JSON 拖到这里。<br>也可以先用示例体验挑选和导出。</p><button id="dropOpen" class="secondary">选择本地文件</button></div>
+<div id="reading" hidden><div class="readHead"><div class="readmeta" id="readmeta"></div><h2 id="title"></h2><div id="details" class="muted"></div></div>
+<div class="selection"><label><input id="all" type="checkbox"> 全选消息</label><button id="newOnly" class="linkButton" hidden>只选新增和改动</button></div><div id="messages"></div><button id="more" class="more" hidden>显示更多消息</button></div></article>
+<aside class="draft"><h2>交接稿</h2><p class="draftIntro">将在新对话里用到的内容放在这里。</p>
+<label class="field" for="note">这次想继续的事 <small>选填</small></label><textarea id="note" rows="4" placeholder="例如：接着上次的报价，比较最后两个方案。"></textarea>
+<div class="draftRule"></div><div class="draftLine"><span>选中消息</span><b id="selected">0 条</b></div><div class="draftLine"><span>正文长度</span><b id="charcount">0 字符</b></div>
+<div id="priorStatus" class="priorStatus" hidden></div><label id="withdrawBox" class="withdraw" hidden><input id="withdraw" type="checkbox" checked> 附上已失效记录的编号</label>
+<button id="download" class="dark" disabled>下载交接稿 <span aria-hidden="true">↓</span></button><div class="draftLinks"><button id="preview" class="linkButton" disabled>预览 / 复制正文</button></div>
+<div class="draftRule"></div><h3>上回已经带走过？</h3><p class="small">载入上次的交接稿，找出新增、改写或已离开当前分支的消息。</p><button id="prior" class="secondary compact" disabled>载入上次交接稿</button><button id="removePrior" class="linkButton" hidden>退出增量模式</button>
+</aside></section>
+<footer><span>续聊本 · 本地对话交接</span><span>关闭页面即清除本次导入</span></footer></main>
+<dialog id="dialog"><div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close" class="secondary compact">关闭</button></div><div id="dialogBody"></div><div id="dialogActions"></div></dialog>
+<div id="dropShade" hidden>松开以导入对话档案</div>
+<script type="text/plain" id="archive-code">/*{{ARCHIVE}}*/</script>
+<script id="handoff-code">/*{{HANDOFF}}*/</script>
+<script>/*{{APP}}*/</script></body></html>

@@ -1,8 +1,22 @@
 # 续聊本 · ChatCarry
 
-换账号继续聊，或者把旧讨论里的几条消息交给同事时，可以直接带走选中的原文。工具在浏览器本地工作，无需账号、API Key 或安装 Python。
+[![Live Demo](https://img.shields.io/badge/Live_Demo-立即在线试用-0969da?style=for-the-badge)](https://heht24-cyber.github.io/offline-chat-handoff/)
+[![Offline First](https://img.shields.io/badge/Privacy-100%25_Local_Browser-2da44e?style=for-the-badge)](#隐私与格式)
+[![Single HTML](https://img.shields.io/badge/Build-Zero_Dependencies-6e7781?style=for-the-badge)](#构建与验证)
 
-**第一次用**：用新版 Edge、Chrome 或 Firefox 打开随附的 `chatcarry.html`。点「打开示例档案」就能试。也可以双击仓库中的 `index.html`。
+> **ChatGPT 换号续聊 / 挑选旧对话片段交给同事？**  
+> 在浏览器本地搜索 ChatGPT 导出包，勾选需要的消息，一键生成可增量更新的 Markdown 交接稿。**零上传、无需账号与 API Key、下载后可彻底断网使用。**
+
+*Local-first, single-file HTML tool to search ChatGPT export ZIPs in your browser, cherry-pick messages, and generate incremental Markdown handoff briefs for continuing conversations in a new chat or account.*
+
+---
+
+## ⚡ 3 秒试用
+
+- **在线打开（纯本地解析，不上传任何文件）**：👉 **[https://heht24-cyber.github.io/offline-chat-handoff/](https://heht24-cyber.github.io/offline-chat-handoff/)**，点页面里的 **「打开示例档案」** 即可体验。
+- **彻底离线使用**：到 [Releases](https://github.com/heht24-cyber/offline-chat-handoff/releases) 下载单文件 `chatcarry.html`（或直接双击仓库中的 `index.html`），用新版 Edge / Chrome / Firefox 打开，断网可用。
+
+## 使用步骤
 
 1. 在 ChatGPT 的「设置 → 数据控制」里申请导出，收到邮件后下载 ZIP。
 2. 将 ZIP 拖进续聊本。支持 ZIP 内的编号 JSON 分卷，也支持直接多选解压后的 `conversations*.json`。可按标题或当前分支的正文搜索。

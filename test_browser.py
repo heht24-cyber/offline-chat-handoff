@@ -98,6 +98,22 @@ class BrowserTest(unittest.TestCase):
         expect(self.page.locator('.chat')).to_have_count(1)
         self.page.locator('#search').fill('不存在的关键词')
         expect(self.page.locator('.chat')).to_have_count(0)
+    def test_search_visible_attachment_names(self):
+        conv = chat(True)
+        mapping = conv['mapping']
+        for key, name in [('newleaf', '车票-FINAL.PDF'), ('oldleaf', '旧票.pdf'), ('hide', '隐藏票.pdf')]:
+            mapping[key]['message'].setdefault('metadata', {})['attachments'] = [{'name': name}]
+        path = self.files / 'attachments.json'
+        path.write_text(json.dumps([conv, {**chat(), 'id': 'another', 'title': '其他对话'}]), encoding='utf-8')
+        self.opened(path.name)
+        search = self.page.locator('#search')
+        for query in ['final.pdf', '旧票.pdf', '车票-FINAL', '隐藏票.pdf', '']:
+            search.fill(query)
+            expected = 2 if not query else int(query in ['final.pdf', '车票-FINAL'])
+            expect(self.page.locator('.chat')).to_have_count(expected)
+            if expected == 1:
+                expect(self.page.locator('.chat')).to_contain_text('上海行程')
+
     def test_zip_crc_failure_and_empty_zip(self):
         f=self.files/'damage.zip';zipped(f,chat(),compression=ZIP_STORED)
         b=bytearray(f.read_bytes());idx=b.index(b'1800000000');b[idx]=ord('2');f.write_bytes(b)

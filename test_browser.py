@@ -86,6 +86,55 @@ class BrowserTest(unittest.TestCase):
         self.page.locator('#priorfile').set_input_files(self.files/'delta.md')
         expect(self.page.locator('#selected')).to_have_text('0 条')
         expect(self.page.locator('#download')).to_be_disabled()
+    def test_skipped_edit_stays_unchecked_until_explicitly_included(self):
+        self.opened('first.zip')
+        self.save('original.md')
+        self.page.locator('#files').set_input_files(self.files / 'second.zip')
+        expect(self.page.locator('#messages')).to_contain_text('新安排')
+        prior = self.page.locator('#priorfile')
+        prior.set_input_files(self.files / 'original.md')
+        edit = self.page.get_by_role('checkbox', name='选择第 3 条消息')
+        expect(self.page.locator('#selected')).to_have_text('2 条')
+        edit.uncheck()
+        self.assertNotIn('新安排', self.save('skipped.md'))
+        prior.set_input_files(self.files / 'skipped.md')
+        expect(self.page.locator('#priorStatus')).to_contain_text('0 条已离开')
+        expect(edit).not_to_be_checked()
+        self.page.locator('#newOnly').click()
+        expect(edit).not_to_be_checked()
+        expect(self.page.locator('#download')).to_be_disabled()
+
+        # Repeat the handoff and then opt into sending the edit.
+        self.page.get_by_role('checkbox', name='选择第 1 条消息').check()
+        self.assertNotIn('新安排', self.save('again.md'))
+        prior.set_input_files(self.files / 'again.md')
+        expect(self.page.locator('#selected')).to_have_text('0 条')
+        expect(edit).not_to_be_checked()
+        edit.check()
+        sent = self.save('accepted.md')
+        self.assertIn('新安排', sent)
+        self.assertIn('替换上次同编号记录', sent)
+        prior.set_input_files(self.files / 'accepted.md')
+        expect(self.page.locator('#priorStatus')).to_contain_text('0 条改写')
+        expect(self.page.locator('#selected')).to_have_text('0 条')
+
+        # Withdrawing the old version must not unhide the skipped text
+        # if the user later switches back to this branch.
+        shorter = chat(True)
+        shorter['current_node'] = 'private'
+        path = self.files / 'shorter.json'
+        path.write_text(json.dumps([shorter]), encoding='utf-8')
+        self.page.locator('#files').set_input_files(path)
+        expect(self.page.locator('.message')).to_have_count(2)
+        prior.set_input_files(self.files / 'skipped.md')
+        expect(self.page.locator('#priorStatus')).to_contain_text('2 条已离开')
+        self.assertIn('已失效', self.save('withdrawn.md'))
+        self.page.locator('#files').set_input_files(self.files / 'second.zip')
+        expect(self.page.locator('#messages')).to_contain_text('新安排')
+        prior.set_input_files(self.files / 'withdrawn.md')
+        expect(self.page.locator('#priorStatus')).to_be_visible()
+        expect(edit).not_to_be_checked()
+
     def test_plain_json_and_malformed_import_preserve_last_good_state(self):
         self.opened('first.zip')
         path=self.files/'broken.json';path.write_text('{}');self.page.locator('#files').set_input_files(path)

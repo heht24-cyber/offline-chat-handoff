@@ -46,7 +46,7 @@ function renderMessages(){
     const row=el('section','message'),head=el('label','msgHead'),check=el('input');check.type='checkbox';check.checked=tabs.chosen.has(m.key);check.setAttribute('aria-label','选择第 '+(i+1)+' 条消息');
     check.onchange=()=>{if(check.checked)tabs.chosen.add(m.key);else tabs.chosen.delete(m.key);updateDraft();};
     head.append(check,el('strong','',m.role==='user'?'我':'助手'));
-    if(m.kind!=='full')head.append(el('span','tag',({new:'新增',omitted:'上次已跳过',same:'已带走',changed:'已改写'})[m.kind]));
+    if(m.kind!=='full')head.append(el('span','tag',({new:'新增',omitted:'上次已跳过',same:'已带走',changed:'已改写',deferred:'已跳过改写'})[m.kind]));
     row.append(head);
     if(m.text){
       const p=el('p','',m.text.length>1000?m.text.slice(0,1000)+'…':m.text);row.append(p);
@@ -62,7 +62,12 @@ function updateDraft(){
   $('all').checked=!!cmp&&sel.size===cmp.rows.length;$('all').indeterminate=!!cmp&&sel.size>0&&sel.size<cmp.rows.length;
   $('all').disabled=!cmp;$('prior').disabled=!cmp;$('priorStatus').hidden=!receipt||!cmp;$('removePrior').hidden=!receipt;$('newOnly').hidden=!receipt;
   $('withdrawBox').hidden=!cmp?.removed.length;$('note').disabled=!tabs.active;
-  if(receipt&&cmp)$('priorStatus').textContent='已对照上次交接稿：'+cmp.rows.filter(r=>r.kind==='same').length+' 条一致，'+cmp.rows.filter(r=>r.kind==='changed').length+' 条改写，'+cmp.removed.length+' 条已离开当前分支。';
+  if(receipt&&cmp){
+    const deferred=cmp.rows.filter(r=>r.kind==='deferred').length;
+    const changed=cmp.rows.filter(r=>r.kind==='changed').length+deferred;
+    $('priorStatus').textContent='已对照上次交接稿：'+cmp.rows.filter(r=>r.kind==='same').length+' 条一致，'+changed+' 条改写，'+cmp.removed.length+' 条已离开当前分支。'+
+      (deferred?'其中 '+deferred+' 条改写上次已跳过，需手动勾选。':'');
+  }
   const ready=!!cmp&&(sel.size>0||($('withdraw').checked&&cmp.removed.length>0));
   $('download').disabled=!ready;$('preview').disabled=!ready;$('selected').textContent=sel.size+' 条';
   let len=0;if(cmp)for(const r of cmp.rows)if(sel.has(r.key))len+=r.text.length;

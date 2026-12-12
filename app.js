@@ -10,10 +10,11 @@ $('close').onclick=()=>$('dialog').close();
 $('guide').onclick=()=>{const body=el('div');const list=el('ol','guideList');for(const t of ['在旧账号的 ChatGPT 设置中打开“数据控制”，申请导出数据，然后从邮件里下载 ZIP。','将 ZIP 拖进本页，也可以多选解压后的 conversations*.json 分卷。仅解析对话文本和附件名称。','选择一段对话，勾选消息，下载 Markdown。到新账号新建聊天，上传这份文件，再写下你想继续问的问题。','同一段对话更新后，把新导出包和上次下载的 Markdown 载入本页，即可只带走变动部分。'])list.append(el('li','',t));body.append(list,el('p','small','新账号会把文件作为参考资料。原侧栏、项目结构和原始附件需要另行处理。'));dialog('怎样开始',body);};
 function renderShelf(){
   const q=$('search').value.trim().toLocaleLowerCase();
-  const found=tabs.chats.filter(c=>!q||c.title.toLocaleLowerCase().includes(q)||c.messages.some(m=>m.text.toLocaleLowerCase().includes(q)));
+  const found=tabs.chats.filter(c=>!q||c.title.toLocaleLowerCase().includes(q)||c.messages.some(m=>
+    m.text.toLocaleLowerCase().includes(q)||m.attachments.some(name=>name.toLocaleLowerCase().includes(q))));
   $('count').textContent=String(tabs.chats.length);
   const box=$('chats');box.replaceChildren();
-  if(!found.length)box.append(el('p','emptyNote',tabs.chats.length?'没有匹配的对话。':'导入后可按标题和正文查找。'));
+  if(!found.length)box.append(el('p','emptyNote',tabs.chats.length?'没有匹配的对话。':'导入后可按标题、正文或附件名查找。'));
   for(const c of found.slice(0,tabs.chatPage)){
     const b=el('button','chat'+(tabs.active?.id===c.id?' active':''));b.setAttribute('aria-pressed',String(tabs.active?.id===c.id));
     b.append(el('b','',c.title),el('small','',date(c.time)+' · '+c.messages.length+' 条消息'));b.onclick=()=>activate(c);box.append(b);
